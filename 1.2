@@ -1,0 +1,63 @@
+
+
+namespace Task1_2
+{
+    internal class Program
+    {
+        /// <summary>
+        /// Точка входа в программу.
+        /// </summary>
+        /// <param name="args"> Аргументы. </param>
+        static void Main(string[] args)
+        {
+            double a = GetNumber("a = ");
+            double b = GetNumber("b = ");
+            double h = GetNumber("h = ");
+
+            double perimeter = GetPerimeter(a, b, h);
+            double area = GetArea(a, b, h);
+
+            Console.WriteLine($"a = {a}, b = {b}, h = {h}");
+            Console.WriteLine($"Периметр = {perimeter}");
+            Console.WriteLine($"Площадь = {area}");
+        }
+
+        /// <summary>
+        /// Вычисляет периметр равнобедренной трапеции.
+        /// </summary>
+        /// <param name="a"> Первое основание.</param>
+        /// <param name="b"> Второе основание.</param>
+        /// <param name="h"> Высота.</param>
+        /// <returns> Периметр трапеции.</returns>
+        private static double GetPerimeter(double a, double b, double h)
+        {
+            // Боковая сторона: c = sqrt(h^2 + ((a - b) / 2)^2)
+            double side = Math.Sqrt(h * h + Math.Pow((a - b) / 2, 2));
+            return a + b + 2 * side;
+        }
+
+        /// <summary>
+        /// Вычисляет площадь равнобедренной трапеции.
+        /// </summary>
+        /// <param name="a"> Первое основание.</param>
+        /// <param name="b"> Второе основание.</param>
+        /// <param name="h"> Высота.</param>
+        /// <returns> Площадь трапеции.</returns>
+        private static double GetArea(double a, double b, double h)
+        {
+            return (a + b) / 2 * h;
+        }
+
+        /// <summary>
+        /// Считывает число с клавиатуры.
+        /// </summary>
+        /// <param name="message"> Надпись для пользователя. </param>
+        /// <returns> Число.</returns>
+        private static double GetNumber(string message)
+        {
+            Console.Write(message);
+            string input = Console.ReadLine();
+            return double.Parse(input);
+        }
+    }
+}
